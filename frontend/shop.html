@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Keychains - KeyNova</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6', secondary: '#8B5CF6', dark: '#1e293b', light: '#f8fafc'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-light text-dark font-sans flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-[#131921] text-white fixed w-full z-50 transition-all duration-300 border-none h-[60px] flex items-center pr-4 pl-2"
+        id="navbar">
+        <div class="flex items-center w-full justify-between h-full">
+
+            <!-- Logo -->
+            <a href="index.html"
+                class="flex items-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] transition-none border border-transparent">
+                <img class="h-12 w-auto object-contain" src="assets/logo.png" alt="KeyNova Logo">
+            </a>
+
+            <!-- Right side group -->
+            <div class="flex items-center space-x-1 h-full" id="nav-auth-container">
+
+                <!-- Sign In -->
+                <a href="login.html"
+                    class="flex flex-col justify-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] leading-tight border border-transparent"
+                    id="nav-auth-btn">
+                    <span class="text-xs text-gray-300 font-normal" id="nav-greeting">Hello, sign in</span>
+                    <span class="text-sm font-bold">Account & Lists <i
+                            class="fa-solid fa-caret-down text-gray-400 text-[10px] ml-0.5"></i></span>
+                </a>
+
+                <!-- Returns & Orders -->
+                <a href="dashboard.html"
+                    class="flex flex-col justify-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] leading-tight border border-transparent">
+                    <span class="text-xs text-gray-300 font-normal">Returns</span>
+                    <span class="text-sm font-bold">& Orders</span>
+                </a>
+
+                <!-- Cart -->
+                <a href="cart.html"
+                    class="flex items-end hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] relative border border-transparent">
+                    <div class="relative flex items-end">
+                        <i class="fa-solid fa-cart-shopping text-3xl"></i>
+                        <span id="cart-count"
+                            class="absolute -top-1 left-3.5 text-[#f08804] text-md font-bold text-center w-6">0</span>
+                    </div>
+                    <span class="text-sm font-bold mb-1 ml-1 hidden sm:block">Cart</span>
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-gradient-to-r from-blue-50 to-purple-50 py-12 border-b border-gray-200 mt-[60px]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl font-bold text-dark mb-4">Shop All Keychains</h1>
+            <p class="text-gray-600">Find the perfect keychain that matches your vibe.</p>
+        </div>
+    </div>
+
+    <!-- Shop Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow flex flex-col md:flex-row gap-8">
+        <!-- Sidebar Filters -->
+        <aside class="w-full md:w-64 flex-shrink-0">
+            <div class="bg-white rounded-2xl shadow-sm p-6 sticky top-28">
+                <h3 class="font-bold text-lg mb-4 text-gray-800">Categories</h3>
+                <ul class="space-y-3" id="category-filters">
+                    <li><label
+                            class="flex items-center gap-2 cursor-pointer text-sm text-gray-600 hover:text-primary"><input
+                                type="checkbox" value="all" checked
+                                class="rounded text-primary focus:ring-primary border-gray-300 shrink-0"> All
+                            Categories</label></li>
+                    <li><label
+                            class="flex items-center gap-2 cursor-pointer text-sm text-gray-600 hover:text-primary"><input
+                                type="checkbox" value="Anime"
+                                class="rounded text-primary focus:ring-primary border-gray-300 shrink-0">
+                            Anime</label></li>
+                    <li><label
+                            class="flex items-center gap-2 cursor-pointer text-sm text-gray-600 hover:text-primary"><input
+                                type="checkbox" value="Photo"
+                                class="rounded text-primary focus:ring-primary border-gray-300 shrink-0"> Photo
+                            Custom</label></li>
+                    <li><label
+                            class="flex items-center gap-2 cursor-pointer text-sm text-gray-600 hover:text-primary"><input
+                                type="checkbox" value="Metal"
+                                class="rounded text-primary focus:ring-primary border-gray-300 shrink-0">
+                            Metal/Premium</label></li>
+                    <li><label
+                            class="flex items-center gap-2 cursor-pointer text-sm text-gray-600 hover:text-primary"><input
+                                type="checkbox" value="LED"
+                                class="rounded text-primary focus:ring-primary border-gray-300 shrink-0"> LED
+                            Keychains</label></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <main class="flex-grow">
+            <!-- Top Bar -->
+            <div class="flex justify-between items-center mb-6">
+                <p id="total-count" class="text-gray-600 font-medium">Loading products...</p>
+                <select id="sort-select"
+                    class="border border-gray-200 rounded-lg shadow-sm focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm p-2.5 outline-none bg-white">
+                    <option value="featured">Sort by: Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="shop-products">
+                <!-- Products injected by JS -->
+                <div class="col-span-full text-center py-20">
+                    <i class="fa-solid fa-circle-notch fa-spin text-primary text-4xl mb-4"></i>
+                    <p class="text-gray-400">Loading our collection...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-12 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            &copy; 2026 KeyNova. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="scripts/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const shopContainer = document.getElementById('shop-products');
+            const totalProductsEl = document.getElementById('total-count');
+            const sortSelect = document.getElementById('sort-select');
+            let allProducts = [];
+
+            async function fetchShopProducts() {
+                try {
+                    const res = await fetch('http://localhost:3000/api/products');
+                    allProducts = await res.json();
+
+                    // Check wishlist status if logged in
+                    const user = getUserInfo();
+                    let userWishlistIds = [];
+                    if (user && user.token) {
+                        const resProfile = await fetch('http://localhost:3000/api/auth/profile', {
+                            headers: { 'Authorization': `Bearer ${user.token}` }
+                        });
+                        const profileData = await resProfile.json();
+                        userWishlistIds = profileData.wishlist || [];
+                    }
+
+                    window.toggleWishlist = async function (productId, btn) {
+                        const user = getUserInfo();
+                        if (!user) {
+                            alert('Please login to add items to your wishlist!');
+                            window.location.href = 'login.html';
+                            return;
+                        }
+
+                        const icon = btn.querySelector('i');
+                        const isAdded = icon.classList.contains('fa-solid');
+
+                        try {
+                            const method = isAdded ? 'DELETE' : 'POST';
+                            const res = await fetch(`http://localhost:3000/api/auth/wishlist/${productId}`, {
+                                method: method,
+                                headers: { 'Authorization': `Bearer ${user.token}` }
+                            });
+
+                            if (res.ok) {
+                                if (isAdded) {
+                                    icon.classList.replace('fa-solid', 'fa-regular');
+                                    icon.classList.remove('text-red-500');
+                                } else {
+                                    icon.classList.replace('fa-regular', 'fa-solid');
+                                    icon.classList.add('text-red-500');
+                                }
+                            }
+                        } catch (err) {
+                            console.error(err);
+                        }
+                    };
+
+                    updateAndRender(userWishlistIds);
+                } catch (err) {
+                    console.error('Error fetching shop products:', err);
+                    shopContainer.innerHTML = '<div class="col-span-full text-center text-red-500 py-10 bg-red-50 rounded-2xl border border-red-100"><i class="fa-solid fa-triangle-exclamation text-3xl mb-2"></i><p>Failed to load products. Please check your connection.</p></div>';
+                }
+            }
+
+            function updateAndRender(wishlistIds = []) {
+                let filtered = allProducts;
+
+                // Sorting
+                if (sortSelect.value === 'low') filtered.sort((a, b) => a.price - b.price);
+                else if (sortSelect.value === 'high') filtered.sort((a, b) => b.price - a.price);
+
+                if (totalProductsEl) {
+                    totalProductsEl.textContent = `Showing ${filtered.length} products`;
+                }
+
+                renderShopProducts(filtered, wishlistIds);
+            }
+
+            function renderShopProducts(products, wishlistIds = []) {
+                if (!shopContainer) return;
+
+                if (products.length === 0) {
+                    shopContainer.innerHTML = '<div class="col-span-full text-center text-gray-500 py-20 bg-gray-50 rounded-2xl"><p class="text-lg">No products found in this category.</p></div>';
+                    return;
+                }
+
+                shopContainer.innerHTML = products.map(p => {
+                    const inWishlist = wishlistIds.includes(p._id);
+                    return `
+                        <div class="bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden group border border-gray-100 flex flex-col h-full bg-white relative">
+                            <button onclick="toggleWishlist('${p._id}', this)" class="absolute top-6 right-6 z-10 bg-white/80 hover:bg-white w-10 h-10 rounded-full shadow-md flex items-center justify-center transition active:scale-95">
+                                <i class="${inWishlist ? 'fa-solid text-red-500' : 'fa-regular'} fa-heart text-lg"></i>
+                            </button>
+                            <div class="relative overflow-hidden h-72 cursor-pointer" onclick="window.location.href='product.html?id=${p._id}'">
+                                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                                <div class="absolute top-5 left-5 bg-white/80 backdrop-blur-md rounded-2xl px-3 py-1.5 text-xs font-bold text-gray-800 shadow-sm flex items-center gap-1.5 border border-white/50">
+                                    <i class="fa-solid fa-star text-yellow-500"></i> 4.8
+                                </div>
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="text-[9px] uppercase tracking-[0.2em] text-primary font-black bg-primary/5 px-2.5 py-1 rounded-md">${p.category || 'Collection'}</span>
+                                </div>
+                                <h3 class="font-extrabold text-gray-900 text-xl mb-3 line-clamp-1 cursor-pointer hover:text-primary transition-colors" onclick="window.location.href='product.html?id=${p._id}'">${p.name}</h3>
+                                <p class="text-sm text-gray-500 mb-8 line-clamp-2 leading-relaxed font-medium">${p.description || 'Premium craftsmanship with attention to every detail.'}</p>
+                                
+                                <div class="flex justify-between items-center mt-auto">
+                                    <div>
+                                        <span class="text-xs text-gray-400 font-bold uppercase tracking-tighter block mb-0.5">Price</span>
+                                        <span class="text-2xl font-black text-gray-900">₹${p.price}</span>
+                                    </div>
+                                    <button onclick="addToCart('${p._id}', '${p.name}', ${p.price}, '${p.image}')" class="bg-[#131921] hover:bg-primary text-white rounded-2xl px-6 py-3.5 text-xs font-black transition-all shadow-lg active:scale-95 flex items-center gap-2">
+                                        <i class="fa-solid fa-cart-plus"></i> ADD TO CART
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            sortSelect.addEventListener('change', updateAndRender);
+
+            if (shopContainer) {
+                fetchShopProducts();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - KeyNova</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: { colors: { primary: '#3B82F6', secondary: '#8B5CF6', dark: '#131921', adminBg: '#f8fafc' } }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .sidebar-link.active {
+            background-color: #1e293b;
+            border-left: 4px solid #3B82F6;
+            color: white;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="bg-adminBg text-slate-800 font-sans flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-dark text-white flex flex-col h-full flex-shrink-0 shadow-2xl">
+        <div class="h-20 flex items-center px-6 border-b border-gray-800 gap-3">
+            <img src="assets/logo.png" class="h-10 w-auto" alt="Logo">
+            <span
+                class="text-[10px] bg-red-600 text-white px-2 py-1 rounded font-black tracking-widest uppercase">Admin</span>
+        </div>
+        <nav class="flex-grow py-6 px-3">
+            <ul class="space-y-1">
+                <li><button onclick="showSection('overview')"
+                        class="sidebar-link active w-full flex items-center px-4 py-3 rounded-lg text-gray-400 hover:text-white transition group"><i
+                            class="fa-solid fa-chart-pie w-6 opacity-50 group-hover:opacity-100"></i> Overview</button>
+                </li>
+                <li><button onclick="showSection('products')"
+                        class="sidebar-link w-full flex items-center px-4 py-3 rounded-lg text-gray-400 hover:text-white transition group"><i
+                            class="fa-solid fa-box w-6 opacity-50 group-hover:opacity-100"></i> Inventory</button></li>
+                <li><button onclick="showSection('orders')"
+                        class="sidebar-link w-full flex items-center px-4 py-3 rounded-lg text-gray-400 hover:text-white transition group"><i
+                            class="fa-solid fa-truck-fast w-6 opacity-50 group-hover:opacity-100"></i> Delivery &
+                        Orders</button></li>
+                <li><button onclick="showSection('payments')"
+                        class="sidebar-link w-full flex items-center px-4 py-3 rounded-lg text-gray-400 hover:text-white transition group"><i
+                            class="fa-solid fa-indian-rupee-sign w-6 opacity-50 group-hover:opacity-100"></i>
+                        Payments</button></li>
+                <li><button onclick="showSection('returns')"
+                        class="sidebar-link w-full flex items-center px-4 py-3 rounded-lg text-gray-400 hover:text-white transition group"><i
+                            class="fa-solid fa-rotate-left w-6 opacity-50 group-hover:opacity-100"></i>
+                        Returns</button></li>
+            </ul>
+        </nav>
+        <div class="p-6 border-t border-gray-800">
+            <a href="index.html" class="flex items-center text-gray-500 hover:text-white transition text-sm"><i
+                    class="fa-solid fa-house w-6"></i> Back to Site</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-grow flex flex-col h-full overflow-hidden">
+        <!-- Top Header -->
+        <header class="h-20 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
+            <h2 id="section-title" class="text-xl font-bold text-slate-800">Overview</h2>
+            <div class="flex items-center gap-6">
+                <div class="text-right hidden sm:block">
+                    <p class="text-sm font-bold" id="admin-name">Admin User</p>
+                    <p class="text-xs text-gray-400">System Administrator</p>
+                </div>
+                <button onclick="logout()"
+                    class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 transition shadow-sm"><i
+                        class="fa-solid fa-power-off"></i></button>
+            </div>
+        </header>
+
+        <!-- Dynamic View Area -->
+        <main class="flex-grow overflow-y-auto p-8" id="admin-main">
+            <!-- Loading State -->
+            <div id="loader" class="flex flex-col items-center justify-center h-full opacity-50">
+                <div class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4">
+                </div>
+                <p class="font-medium">Fetching Records...</p>
+            </div>
+
+            <!-- Overview Section -->
+            <div id="section-overview" class="admin-section hidden scale-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-wallet text-xl"></i>
+                        </div>
+                        <h4 class="text-gray-400 text-sm font-medium uppercase tracking-wider">Total Sales</h4>
+                        <p class="text-2xl font-bold mt-1" id="stat-sales">₹0</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-cart-shopping text-xl"></i>
+                        </div>
+                        <h4 class="text-gray-400 text-sm font-medium uppercase tracking-wider">Total Orders</h4>
+                        <p class="text-2xl font-bold mt-1" id="stat-orders">0</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-green-50 text-green-500 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-users text-xl"></i>
+                        </div>
+                        <h4 class="text-gray-400 text-sm font-medium uppercase tracking-wider">Total Products</h4>
+                        <p class="text-2xl font-bold mt-1" id="stat-products">0</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-clock text-xl"></i>
+                        </div>
+                        <h4 class="text-gray-400 text-sm font-medium uppercase tracking-wider">Pending Orders</h4>
+                        <p class="text-2xl font-bold mt-1" id="stat-pending">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="section-products" class="admin-section hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-bold">Product Inventory</h3>
+                    <button onclick="openProductModal()"
+                        class="bg-primary hover:bg-blue-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 transition flex items-center gap-2"><i
+                            class="fa-solid fa-plus font-bold"></i> New Product</button>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 border-b border-gray-200">
+                            <tr>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Product Details</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Category</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Price</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Trending</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body" class="divide-y divide-gray-100">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="section-orders" class="admin-section hidden">
+                <h3 class="text-lg font-bold mb-6">Delivery & Order Tracking</h3>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 border-b border-gray-200">
+                            <tr>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Order ID</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Customer</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Products</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Status</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Total</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase text-right">Delivery Action
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body" class="divide-y divide-gray-100">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payments Section -->
+            <div id="section-payments" class="admin-section hidden">
+                <h3 class="text-lg font-bold mb-6">Payment Records</h3>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 border-b border-gray-200">
+                            <tr>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Transaction ID</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Order Details</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Customer</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Paid At</th>
+                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payments-table-body" class="divide-y divide-gray-100">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Returns Section -->
+            <div id="section-returns" class="admin-section hidden px-6">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h3 class="text-2xl font-black text-slate-800">Return Requests</h3>
+                        <p class="text-sm text-slate-500 font-medium">Manage and process product returns</p>
+                    </div>
+                    <div id="returns-stats" class="flex gap-4">
+                        <!-- Stats injected via JS -->
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[2rem] shadow-premium border border-slate-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-slate-50/50 border-b border-slate-100">
+                                <tr>
+                                    <th class="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                        Order
+                                        Details</th>
+                                    <th class="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                        Customer
+                                    </th>
+                                    <th class="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                        Return
+                                        Reason</th>
+                                    <th class="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                        Status</th>
+                                    <th
+                                        class="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">
+                                        Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="returns-table-body" class="divide-y divide-slate-50">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal"
+        class="fixed inset-0 bg-dark/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden scale-in">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 id="modal-title" class="text-xl font-bold">Add New Product</h3>
+                <button onclick="closeProductModal()" class="text-gray-400 hover:text-red-500 transition"><i
+                        class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="product-form" class="p-6 space-y-4">
+                <input type="hidden" id="product-id">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Product Name</label>
+                    <input type="text" id="p-name" required
+                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:border-primary outline-none transition text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Price (₹)</label>
+                        <input type="number" id="p-price" required
+                            class="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:border-primary outline-none transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Category</label>
+                        <select id="p-category" required
+                            class="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:border-primary outline-none transition text-sm bg-white">
+                            <option value="Anime">Anime</option>
+                            <option value="Photo">Photo</option>
+                            <option value="Name">Name</option>
+                            <option value="Premium">Premium</option>
+                            <option value="Glow">Glow</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Description</label>
+                    <textarea id="p-description" required rows="2"
+                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:border-primary outline-none transition text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Image Path (e.g.,
+                        assets/Pic1.png)</label>
+                    <input type="text" id="p-image" required
+                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:border-primary outline-none transition text-sm">
+                </div>
+                <div class="flex items-center gap-3 bg-blue-50/50 p-4 rounded-2xl border border-blue-100">
+                    <input type="checkbox" id="p-trending" class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary">
+                    <label for="p-trending" class="text-sm font-bold text-slate-700 cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-fire text-orange-500"></i> Mark as Trending Product
+                    </label>
+                </div>
+                <button type="submit"
+                    class="w-full bg-primary hover:bg-blue-600 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-blue-500/20 transition-all transform hover:-translate-y-1 mt-4">Save
+                    Product Information</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/app.js"></script>
+    <script>
+        // Check admin
+        if (typeof window.requireAdmin === 'function') window.requireAdmin();
+
+        let allProducts = [];
+        let allOrders = [];
+
+        async function showSection(sectionId) {
+            // Update Title
+            document.getElementById('section-title').textContent = sectionId.charAt(0).toUpperCase() + sectionId.slice(1);
+
+            // Toggle Active Classes
+            document.querySelectorAll('.sidebar-link').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(sectionId)) btn.classList.add('active');
+            });
+
+            // Show Section
+            document.querySelectorAll('.admin-section').forEach(sec => sec.classList.add('hidden'));
+            const activeSection = document.getElementById(`section-${sectionId}`);
+            if (activeSection) activeSection.classList.remove('hidden');
+
+            // Load Data
+            if (sectionId === 'overview') await loadOverview();
+            else if (sectionId === 'products') await loadProducts();
+            else if (sectionId === 'orders' || sectionId === 'payments' || sectionId === 'returns') await loadOrders();
+        }
+
+        async function fetchData(url) {
+            const token = window.getToken();
+            const res = await fetch(`http://localhost:3000/api/${url}`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (res.status === 401) { window.logout(); return null; }
+            return await res.json();
+        }
+
+        async function loadOverview() {
+            const products = await fetchData('products');
+            const orders = await fetchData('orders');
+            if (!products || !orders) return;
+
+            const totalSales = orders.filter(o => o.isPaid).reduce((acc, current) => acc + current.totalPrice, 0);
+            const pending = orders.filter(o => o.isPaid && !o.isDelivered).length;
+
+            document.getElementById('stat-sales').textContent = `₹${totalSales}`;
+            document.getElementById('stat-orders').textContent = orders.length;
+            document.getElementById('stat-products').textContent = products.length;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('loader').classList.add('hidden');
+        }
+
+        async function loadProducts() {
+            const products = await fetchData('products');
+            if (!products) return;
+            allProducts = products;
+            const tbody = document.getElementById('products-table-body');
+            tbody.innerHTML = products.map(p => `
+                <tr class="hover:bg-slate-50 transition border-b border-gray-50">
+                    <td class="p-4 flex items-center gap-4">
+                        <img src="${p.image}" class="w-12 h-12 rounded-lg object-cover bg-gray-100 shadow-sm border border-gray-100">
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">${p.name}</p>
+                            <p class="text-[10px] text-gray-400 font-mono tracking-tighter">${p._id}</p>
+                        </div>
+                    </td>
+                    <td class="p-4 text-sm font-medium text-slate-500">${p.category}</td>
+                    <td class="p-4 text-sm font-bold text-primary">₹${p.price}</td>
+                    <td class="p-4 text-center">
+                        <button onclick="toggleTrending('${p._id}', ${p.isTrending})" 
+                            class="w-8 h-8 rounded-lg transition shadow-sm ${p.isTrending ? 'bg-orange-100 text-orange-500' : 'bg-slate-100 text-slate-400 hover:text-orange-400'}">
+                            <i class="fa-solid fa-star text-xs"></i>
+                        </button>
+                    </td>
+                    <td class="p-4 text-right space-x-2">
+                        <button onclick="editProduct('${p._id}')" class="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition shadow-sm"><i class="fa-solid fa-pen text-xs"></i></button>
+                        <button onclick="deleteProduct('${p._id}')" class="w-8 h-8 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition shadow-sm"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('loader').classList.add('hidden');
+        }
+
+        async function loadOrders() {
+            const orders = await fetchData('orders');
+            if (!orders) return;
+            allOrders = orders;
+
+            // Load Orders Table
+            const ordersBody = document.getElementById('orders-table-body');
+            ordersBody.innerHTML = orders.map(o => `
+                <tr class="hover:bg-slate-50 transition border-b border-gray-50 text-sm">
+                    <td class="p-4 font-bold text-slate-800">#${o._id.slice(-6).toUpperCase()}</td>
+                    <td class="p-4">
+                        <div class="flex flex-col">
+                            <p class="font-bold text-slate-900 leading-tight">${o.user?.name || 'Guest'}</p>
+                            <p class="text-[10px] text-primary font-bold mt-1 tracking-wider"><i class="fa-solid fa-phone mr-1"></i>${o.shippingDetails?.phone || 'No Phone'}</p>
+                            <div class="mt-2 p-2 bg-slate-50 rounded-lg border border-slate-100 max-w-[180px]">
+                                <p class="text-[9px] text-slate-500 leading-tight italic" title="${o.shippingDetails?.address}, ${o.shippingDetails?.city}">
+                                    <i class="fa-solid fa-location-dot mr-1"></i>${o.shippingDetails?.address || 'No Address'}, ${o.shippingDetails?.city || ''}
+                                </p>
+                            </div>
+                            <p class="text-[9px] text-gray-400 mt-2">Ordered: ${new Date(o.createdAt).toLocaleDateString()}</p>
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        <div class="flex flex-col gap-3 min-w-[200px]">
+                            ${o.orderItems.map(item => `
+                                <div class="flex items-start gap-3 bg-gray-50/50 p-2 rounded-xl border border-gray-100">
+                                    <img src="${item.image}" class="w-10 h-10 rounded-lg shadow-sm object-cover border border-white">
+                                    <div class="flex-grow min-w-0">
+                                        <p class="font-black text-[10px] text-slate-800 truncate uppercase mt-0.5">${item.name} <span class="text-primary ml-1">x${item.qty}</span></p>
+                                        <div class="flex flex-wrap gap-1 mt-1">
+                                            ${item.customName ? `<span class="bg-amber-100 text-amber-700 text-[8px] px-2 py-0.5 rounded-full font-black border border-amber-200 uppercase tracking-tighter">Design: ${item.customName}</span>` : ''}
+                                            ${item.customColor ? `<span class="bg-blue-100 text-blue-700 text-[8px] px-2 py-0.5 rounded-full font-black border border-blue-200 uppercase tracking-tighter">Color: ${item.customColor}</span>` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        <div class="flex flex-col gap-1">
+                            <div>
+                                ${o.isPaid ? '<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-[10px] font-bold">PAID</span>' : '<span class="px-2 py-0.5 bg-red-100 text-red-700 rounded-full text-[10px] font-bold">UNPAID</span>'}
+                                ${o.isDelivered ? '<span class="ml-1 px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-[10px] font-bold">DELIVERED</span>' : '<span class="ml-1 px-2 py-0.5 bg-orange-100 text-orange-700 rounded-full text-[10px] font-bold">PROCESSING</span>'}
+                            </div>
+                            <span class="text-[9px] font-black uppercase tracking-widest text-gray-400 bg-gray-50 self-start px-1.5 py-0.5 rounded border border-gray-100">${o.paymentMethod || 'Online'}</span>
+                        </div>
+                    </td>
+                    <td class="p-4 font-bold text-primary">₹${o.totalPrice}</td>
+                    <td class="p-4 text-right">
+                        <div class="flex flex-col gap-2 items-end">
+                            ${!o.isPaid ? `<button onclick="markAsPaid('${o._id}')" class="text-[10px] bg-green-600 text-white px-3 py-1.5 rounded-lg hover:bg-green-700 transition shadow-sm w-max font-bold">Mark as Paid</button>` : ''}
+                            ${!o.isDelivered ? `<button onclick="markAsDelivered('${o._id}')" class="text-[10px] bg-slate-800 text-white px-3 py-1.5 rounded-lg hover:bg-primary transition shadow-md w-max font-bold">Ship Order</button>` : '<i class="fa-solid fa-check-circle text-green-500"></i>'}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Load Payments Table
+            const paymentsBody = document.getElementById('payments-table-body');
+            if (paymentsBody) {
+                paymentsBody.innerHTML = orders.filter(o => o.isPaid).map(o => `
+                    <tr class="hover:bg-slate-50 transition border-b border-gray-50 text-sm">
+                        <td class="p-4 font-mono font-bold text-blue-600">
+                            <div class="flex items-center gap-2">
+                                ${o.razorpay?.paymentId || `<span class="bg-amber-50 text-amber-600 px-2 py-1 rounded text-[10px] border border-amber-100">${o.paymentMethod === 'COD' ? 'CASH' : 'MANUAL'}</span>`}
+                                <button onclick="updateTrxID('${o._id}', '${o.razorpay?.paymentId || ''}')" class="text-gray-300 hover:text-primary transition"><i class="fa-solid fa-pen-to-square"></i></button>
+                            </div>
+                        </td>
+                        <td class="p-4 font-mono text-xs">
+                            ${o.razorpay?.orderId || `<span class="text-gray-400">#${o._id.slice(-6).toUpperCase()}</span>`}
+                        </td>
+                        <td class="p-4 text-xs">
+                            <div class="flex flex-col">
+                                <span class="font-bold text-slate-800">${o.user?.name || 'Guest'}</span>
+                                <span class="text-primary font-bold mt-0.5"><i class="fa-solid fa-phone mr-1"></i>${o.shippingDetails?.phone || 'N/A'}</span>
+                                <span class="text-[9px] text-gray-400 capitalize mt-1">${o.paymentMethod}</span>
+                            </div>
+                        </td>
+                        <td class="p-4 text-gray-400 text-xs">${new Date(o.paidAt).toLocaleString()}</td>
+                        <td class="p-4 font-bold text-green-600">₹${o.totalPrice}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // Load Returns Table
+            const returnsBody = document.getElementById('returns-table-body');
+            const returnsStats = document.getElementById('returns-stats');
+            if (returnsBody) {
+                const returnOrders = orders.filter(o => o.isReturnRequested);
+
+                // Update Stats
+                const pending = returnOrders.filter(o => o.returnStatus === 'Pending').length;
+                const approved = returnOrders.filter(o => o.returnStatus === 'Approved').length;
+                const completed = returnOrders.filter(o => o.returnStatus === 'Completed').length;
+
+                if (returnsStats) {
+                    returnsStats.innerHTML = `
+                        <div class="bg-orange-50 px-4 py-2 rounded-xl border border-orange-100 text-center">
+                            <p class="text-[10px] font-bold text-orange-400 uppercase tracking-wider">Pending</p>
+                            <p class="text-lg font-black text-orange-600">${pending}</p>
+                        </div>
+                        <div class="bg-green-50 px-4 py-2 rounded-xl border border-green-100 text-center">
+                            <p class="text-[10px] font-bold text-green-400 uppercase tracking-wider">Approved</p>
+                            <p class="text-lg font-black text-green-600">${approved}</p>
+                        </div>
+                        <div class="bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 text-center">
+                            <p class="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Completed</p>
+                            <p class="text-lg font-black text-blue-600">${completed}</p>
+                        </div>
+                    `;
+                }
+
+                returnsBody.innerHTML = returnOrders.map(o => `
+                    <tr class="hover:bg-slate-50/50 transition group">
+                        <td class="p-6">
+                            <p class="font-black text-slate-800 text-sm">#${o._id.slice(-6).toUpperCase()}</p>
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Requested: ${new Date(o.returnRequestedAt).toLocaleDateString()}</p>
+                        </td>
+                        <td class="p-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-xs font-bold">
+                                    ${o.user?.name ? o.user.name.charAt(0) : 'G'}
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-700">${o.user?.name || 'Guest'}</p>
+                                    <p class="text-[10px] text-slate-400 font-medium lowercase italic">${o.user?.email || ''}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-6">
+                            <p class="text-xs text-slate-500 leading-relaxed max-w-[200px] line-clamp-2 italic" title="${o.returnReason}">
+                                "${o.returnReason}"
+                            </p>
+                        </td>
+                        <td class="p-6">
+                            <span class="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest inline-block shadow-sm border
+                                ${o.returnStatus === 'Pending' ? 'bg-orange-50 text-orange-600 border-orange-100' :
+                        o.returnStatus === 'Approved' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' :
+                            o.returnStatus === 'Rejected' ? 'bg-red-50 text-red-600 border-red-100' :
+                                'bg-blue-50 text-blue-600 border-blue-100'}">
+                                ${o.returnStatus}
+                            </span>
+                        </td>
+                        <td class="p-6 text-right">
+                            <div class="relative inline-block text-left">
+                                <select onchange="updateReturnStatus('${o._id}', this.value)" 
+                                    class="bg-white border border-slate-200 text-slate-600 text-[10px] font-black rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-primary/20 appearance-none pr-8 cursor-pointer hover:border-primary/50 transition-all shadow-sm">
+                                    <option value="">Update Status</option>
+                                    <option value="Approved">Approve Request</option>
+                                    <option value="Rejected">Reject Request</option>
+                                    <option value="Picked Up">Mark as Picked Up</option>
+                                    <option value="Completed">Mark as Completed</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
+                                    <i class="fa-solid fa-chevron-down text-[8px]"></i>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            document.getElementById('loader').classList.add('hidden');
+        }
+
+        async function updateReturnStatus(orderId, status) {
+            if (!status) return;
+            if (!confirm(`Change return status to ${status}?`)) return;
+            const token = window.getToken();
+            try {
+                const res = await fetch(`http://localhost:3000/api/orders/${orderId}/returnstatus`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+                if (res.ok) {
+                    alert('Status updated successfully!');
+                    showSection('returns');
+                } else {
+                    alert('Failed to update status');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error');
+            }
+        }
+
+        async function markAsDelivered(id) {
+            if (!confirm('Mark this order as delivered? (This will also mark it as PAID)')) return;
+            try {
+                const res = await fetch(`http://localhost:3000/api/orders/${id}/deliver`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                if (res.ok) {
+                    alert('Order status updated!');
+                    location.reload();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function markAsPaid(id) {
+            if (!confirm('Mark this order as paid manually?')) return;
+            try {
+                const res = await fetch(`http://localhost:3000/api/orders/${id}/paid`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                if (res.ok) {
+                    alert('Order marked as paid!');
+                    location.reload();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function openProductModal() {
+            document.getElementById('product-form').reset();
+            document.getElementById('product-id').value = '';
+            document.getElementById('modal-title').textContent = 'Add New Product';
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function editProduct(id) {
+            const p = allProducts.find(item => item._id === id);
+            if (!p) return;
+            document.getElementById('p-name').value = p.name;
+            document.getElementById('p-price').value = p.price;
+            document.getElementById('p-category').value = p.category;
+            document.getElementById('p-description').value = p.description;
+            document.getElementById('p-image').value = p.image;
+            document.getElementById('p-trending').checked = p.isTrending || false;
+            document.getElementById('product-id').value = p._id;
+            document.getElementById('modal-title').textContent = 'Edit Product';
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+
+        document.getElementById('product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('product-id').value;
+            const data = {
+                name: document.getElementById('p-name').value,
+                price: document.getElementById('p-price').value,
+                category: document.getElementById('p-category').value,
+                description: document.getElementById('p-description').value,
+                image: document.getElementById('p-image').value,
+                isTrending: document.getElementById('p-trending').checked
+            };
+            const token = window.getToken();
+            const url = id ? `products/${id}` : 'products';
+            const method = id ? 'PUT' : 'POST';
+
+            const res = await fetch(`http://localhost:3000/api/${url}`, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (res.ok) {
+                alert('Success!'); closeProductModal(); loadProducts();
+            } else { alert('Error occurred'); }
+        });
+
+        async function updateTrxID(id, current) {
+            const newID = prompt('Enter manual Transaction ID / Razorpay Payment ID:', current);
+            if (newID === null) return;
+            try {
+                const res = await fetch(`http://localhost:3000/api/orders/${id}/trx`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify({ paymentId: newID })
+                });
+                if (res.ok) {
+                    alert('Transaction details updated!');
+                    location.reload();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('Delete this product permanently?')) return;
+            const token = window.getToken();
+            const res = await fetch(`http://localhost:3000/api/products/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (res.ok) { alert('Product deleted'); loadProducts(); }
+        }
+
+        async function toggleTrending(id, currentStatus) {
+            const token = window.getToken();
+            try {
+                const res = await fetch(`http://localhost:3000/api/products/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ isTrending: !currentStatus })
+                });
+                if (res.ok) {
+                    loadProducts();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('overview');
+            const user = window.getUserInfo();
+            if (user) document.getElementById('admin-name').textContent = user.name;
+        });
+    </script>
+</body>
+
+</html>

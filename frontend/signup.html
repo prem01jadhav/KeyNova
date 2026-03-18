@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - KeyNova</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: { colors: { primary: '#3B82F6', secondary: '#8B5CF6', dark: '#1e293b', light: '#f8fafc' }, fontFamily: { sans: ['Inter', 'sans-serif'] } }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+
+<body class="bg-light text-dark font-sans flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-[#131921] text-white fixed w-full z-50 transition-all duration-300 border-none h-[60px] flex items-center pr-4 pl-2"
+        id="navbar">
+        <div class="flex items-center w-full justify-between h-full">
+
+            <!-- Logo -->
+            <a href="index.html"
+                class="flex items-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] transition-none border border-transparent">
+                <img class="h-12 w-auto object-contain" src="assets/logo.png" alt="KeyNova Logo">
+            </a>
+
+            <!-- Right side group -->
+            <div class="flex items-center space-x-1 h-full" id="nav-auth-container">
+
+                <!-- Sign In -->
+                <a href="login.html"
+                    class="flex flex-col justify-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] leading-tight border border-transparent"
+                    id="nav-auth-btn">
+                    <span class="text-xs text-gray-300 font-normal" id="nav-greeting">Hello, sign in</span>
+                    <span class="text-sm font-bold">Account & Lists <i
+                            class="fa-solid fa-caret-down text-gray-400 text-[10px] ml-0.5"></i></span>
+                </a>
+
+                <!-- Returns & Orders -->
+                <a href="dashboard.html"
+                    class="flex flex-col justify-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] leading-tight border border-transparent">
+                    <span class="text-xs text-gray-300 font-normal">Returns</span>
+                    <span class="text-sm font-bold">& Orders</span>
+                </a>
+
+                <!-- Cart -->
+                <a href="cart.html"
+                    class="flex items-end hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] relative border border-transparent">
+                    <div class="relative flex items-end">
+                        <i class="fa-solid fa-cart-shopping text-3xl"></i>
+                        <span id="cart-count"
+                            class="absolute -top-1 left-3.5 text-[#f08804] text-md font-bold text-center w-6">0</span>
+                    </div>
+                    <span class="text-sm font-bold mb-1 ml-1 hidden sm:block">Cart</span>
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Signup Area -->
+    <div class="flex-grow flex items-center justify-center p-4 pt-24 pb-12">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-8 relative overflow-hidden">
+            <div
+                class="absolute -top-10 -left-10 w-32 h-32 bg-primary mix-blend-multiply filter blur-2xl opacity-20 rounded-full">
+            </div>
+            <div
+                class="absolute -bottom-10 -right-10 w-32 h-32 bg-secondary mix-blend-multiply filter blur-2xl opacity-20 rounded-full">
+            </div>
+
+            <div class="text-center mb-8 relative z-10">
+                <h2 class="text-3xl font-bold text-dark">Create Account</h2>
+                <p class="text-gray-500 mt-2">Join us to unlock your style</p>
+            </div>
+
+            <form id="signup-form" class="space-y-5 relative z-10">
+                <div id="error-msg"
+                    class="hidden bg-red-50 text-red-500 text-sm p-3 rounded-lg text-center font-medium"></div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="name" required
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" id="email" required
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" id="password" required
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                    <input type="password" id="confirm-password" required
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition">
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-gradient-to-r from-primary to-secondary hover:from-blue-600 hover:to-purple-600 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-blue-500/30 transition transform hover:-translate-y-1 mt-6">
+                    Sign Up
+                </button>
+            </form>
+
+            <!-- OTP Verification Section (Hidden by default) -->
+            <div id="otp-section" class="hidden space-y-5 relative z-10">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-50 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-envelope-open-text text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark">Verify Your Email</h3>
+                    <p class="text-xs text-gray-500 mt-1">We've sent a 6-digit code to <br><span id="display-email" class="font-bold text-dark"></span></p>
+                </div>
+
+                <div id="otp-error-msg" class="hidden bg-red-50 text-red-500 text-[10px] p-2 rounded-lg text-center font-bold uppercase tracking-wider"></div>
+
+                <div class="flex justify-between gap-2 mt-4" id="otp-inputs">
+                    <input type="text" maxlength="6" id="otp-code" placeholder="ENTER 6-DIGIT CODE" 
+                        class="w-full border-2 border-gray-100 rounded-xl px-4 py-4 focus:outline-none focus:border-primary text-center text-2xl font-black tracking-[0.5em] placeholder:text-gray-300 placeholder:tracking-normal placeholder:text-xs transition-all">
+                </div>
+
+                <button onclick="verifyOTP()" id="verify-btn"
+                    class="w-full bg-dark text-white font-bold py-4 rounded-xl shadow-xl hover:bg-gray-800 transition active:scale-95 flex items-center justify-center gap-2">
+                    Verify & Create Account
+                </button>
+
+                <div class="text-center mt-6">
+                    <p class="text-xs text-gray-500">Didn't receive the code?</p>
+                    <button onclick="resendOTP()" id="resend-btn" class="text-xs text-primary font-black uppercase tracking-widest mt-2 hover:underline disabled:opacity-50 disabled:no-underline">
+                        Resend Code
+                    </button>
+                    <p id="resend-timer" class="text-[10px] text-gray-400 mt-2 hidden">Resend available in <span id="timer-sec">30</span>s</p>
+                </div>
+            </div>
+
+            <p class="text-center text-sm text-gray-600 mt-8 relative z-10">
+                Already have an account? <a href="login.html" class="text-primary font-semibold hover:underline">Sign
+                    in</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-8 pb-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            &copy; 2026 KeyNova. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="scripts/app.js"></script>
+    <script>
+        let targetEmail = '';
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm-password').value;
+            const errorMsg = document.getElementById('error-msg');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+
+            errorMsg.classList.add('hidden');
+
+            if (password !== confirm) {
+                errorMsg.textContent = 'Passwords do not match';
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Sending OTP...';
+
+            try {
+                const res = await fetch('http://localhost:3000/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    // Show OTP Section
+                    targetEmail = email;
+                    document.getElementById('display-email').textContent = email;
+                    document.getElementById('signup-form').classList.add('hidden');
+                    document.getElementById('otp-section').classList.remove('hidden');
+                    startResendTimer();
+                } else {
+                    errorMsg.textContent = data.message || 'Registration failed';
+                    errorMsg.classList.remove('hidden');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Sign Up';
+                }
+            } catch (err) {
+                console.error(err);
+                errorMsg.textContent = 'Network error. Please try again.';
+                errorMsg.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign Up';
+            }
+        });
+
+        window.verifyOTP = async function() {
+            const otp = document.getElementById('otp-code').value;
+            const errorMsg = document.getElementById('otp-error-msg');
+            const verifyBtn = document.getElementById('verify-btn');
+
+            if (!otp || otp.length !== 6) {
+                errorMsg.textContent = 'PLEASE ENTER A VALID 6-DIGIT CODE';
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+            verifyBtn.disabled = true;
+            verifyBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Verifying...';
+
+            try {
+                const res = await fetch('http://localhost:3000/api/auth/verify-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: targetEmail, otp })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    localStorage.setItem('userInfo', JSON.stringify(data));
+                    window.location.href = 'dashboard.html';
+                } else {
+                    errorMsg.textContent = (data.message || 'Verification failed').toUpperCase();
+                    errorMsg.classList.remove('hidden');
+                    verifyBtn.disabled = false;
+                    verifyBtn.textContent = 'Verify & Create Account';
+                }
+            } catch (err) {
+                console.error(err);
+                errorMsg.textContent = 'NETWORK ERROR. PLEASE TRY AGAIN.';
+                errorMsg.classList.remove('hidden');
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'Verify & Create Account';
+            }
+        };
+
+        window.resendOTP = async function() {
+            const resendBtn = document.getElementById('resend-btn');
+            resendBtn.disabled = true;
+            resendBtn.textContent = 'Sending...';
+
+            try {
+                const res = await fetch('http://localhost:3000/api/auth/resend-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: targetEmail })
+                });
+
+                if (res.ok) {
+                    alert('New OTP sent to your email!');
+                    startResendTimer();
+                } else {
+                    const data = await res.json();
+                    alert(data.message || 'Failed to resend OTP');
+                    resendBtn.disabled = false;
+                    resendBtn.textContent = 'Resend Code';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Network error while resending OTP');
+                resendBtn.disabled = false;
+                resendBtn.textContent = 'Resend Code';
+            }
+        };
+
+        function startResendTimer() {
+            const resendBtn = document.getElementById('resend-btn');
+            const timerContainer = document.getElementById('resend-timer');
+            const timerSec = document.getElementById('timer-sec');
+            let timeLeft = 30;
+
+            resendBtn.classList.add('hidden');
+            timerContainer.classList.remove('hidden');
+            
+            const timer = setInterval(() => {
+                timeLeft--;
+                timerSec.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    resendBtn.classList.remove('hidden');
+                    resendBtn.disabled = false;
+                    resendBtn.textContent = 'Resend Code';
+                    timerContainer.classList.add('hidden');
+                }
+            }, 1000);
+        }
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navRight = document.querySelector('.hidden.md\\:flex.space-x-8.items-center');
+            if (navRight && window.isLoggedIn && window.isLoggedIn()) {
+                const user = window.getUserInfo();
+                const profileLink = user.isAdmin ? 'admin.html' : 'dashboard.html';
+                const profileText = user.isAdmin ? 'Admin Panel' : 'Dashboard';
+                navRight.innerHTML += `
+                    <a href="${profileLink}" class="text-gray-600 hover:text-primary transition font-medium">${profileText}</a>
+                    <a href="#" onclick="window.logout()" class="text-red-500 hover:text-red-700 transition font-medium">Logout</a>
+                `;
+            } else if (navRight) {
+                navRight.innerHTML += `<a href="login.html" class="bg-primary hover:bg-blue-600 text-white px-5 py-2 rounded-full font-medium transition shadow-md shadow-blue-500/20">Login</a>`;
+            }
+        });
+    </script>
+</body>
+
+</html>

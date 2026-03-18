@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyNova - Unlock Your Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6', // Electric Blue
+                        secondary: '#8B5CF6', // Purple
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+
+<body class="bg-light text-dark font-sans flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-[#131921] text-white fixed w-full z-50 transition-all duration-300 border-none h-[60px] flex items-center pr-4 pl-2"
+        id="navbar">
+        <div class="flex items-center w-full justify-between h-full">
+
+            <!-- Logo -->
+            <a href="index.html"
+                class="flex items-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] transition-none border border-transparent">
+                <img class="h-12 w-auto object-contain" src="assets/logo.png" alt="KeyNova Logo">
+            </a>
+
+            <!-- Right side group -->
+            <div class="flex items-center space-x-1 h-full" id="nav-auth-container">
+
+                <!-- Sign In -->
+                <a href="login.html"
+                    class="flex flex-col justify-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] leading-tight border border-transparent"
+                    id="nav-auth-btn">
+                    <span class="text-xs text-gray-300 font-normal" id="nav-greeting">Hello, sign in</span>
+                    <span class="text-sm font-bold">Account & Lists <i
+                            class="fa-solid fa-caret-down text-gray-400 text-[10px] ml-0.5"></i></span>
+                </a>
+
+                <!-- Returns & Orders -->
+                <a href="dashboard.html"
+                    class="flex flex-col justify-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] leading-tight border border-transparent">
+                    <span class="text-xs text-gray-300 font-normal">Returns</span>
+                    <span class="text-sm font-bold">& Orders</span>
+                </a>
+
+                <!-- Cart -->
+                <a href="cart.html"
+                    class="flex items-end hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] relative border border-transparent">
+                    <div class="relative flex items-end">
+                        <i class="fa-solid fa-cart-shopping text-3xl"></i>
+                        <span id="cart-count"
+                            class="absolute -top-1 left-3.5 text-[#f08804] text-md font-bold text-center w-6">0</span>
+                    </div>
+                    <span class="text-sm font-bold mb-1 ml-1 hidden sm:block">Cart</span>
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex-grow flex items-center">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-purple-50 -z-10"></div>
+        <div
+            class="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob">
+        </div>
+        <div
+            class="absolute top-40 right-10 w-72 h-72 bg-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-6 animate-fade-in-up">
+                    <span class="block text-dark">Unique Keychains for</span>
+                    <span class="block bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Unique
+                        Personalities</span>
+                </h1>
+                <p class="mt-4 text-xl text-gray-600 mb-10 animate-fade-in-up animation-delay-300">
+                    Unlock Your Style. Discover premium, personalized, and creatively designed keychains that speak to
+                    who you are.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up animation-delay-500">
+                    <a href="shop.html"
+                        class="bg-primary hover:bg-blue-600 text-white font-semibold py-4 px-8 rounded-full shadow-lg shadow-blue-500/30 transition transform hover:-translate-y-1 hover:scale-105">
+                        Shop Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="custom-builder.html"
+                        class="bg-white border-2 border-gray-200 hover:border-secondary hover:text-secondary text-gray-700 font-semibold py-4 px-8 rounded-full shadow-sm transition transform hover:-translate-y-1">
+                        Customize Keychain <i class="fa-solid fa-wand-magic ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="py-20 bg-white border-t border-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4 uppercase tracking-wider">Explore Collections
+                </h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Anime Category -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg aspect-[4/5] cursor-pointer"
+                    onclick="location.href='shop.html?cat=anime'">
+                    <img src="assets/Pic1.png"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Anime Category">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-2xl font-bold mb-1">Car and bikes </h3>
+                        <p class="text-sm text-gray-300">F1,Saffari,BMW and many more </p>
+                    </div>
+                </div>
+                <!-- Photo Category -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg aspect-[4/5] cursor-pointer"
+                    onclick="location.href='shop.html?cat=photo'">
+                    <img src="assets/Pic2.png"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Photo Category">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-2xl font-bold mb-1">Sword collection</h3>
+                        <p class="text-sm text-gray-300">Many types of swords</p>
+                    </div>
+                </div>
+                <!-- Premium Category -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg aspect-[4/5] cursor-pointer"
+                    onclick="location.href='shop.html?cat=premium'">
+                    <img src="assets/Pic4.png"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Premium Category">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-2xl font-bold mb-1">Premium Metal</h3>
+                        <p class="text-sm text-gray-300">Luxury metallic finish</p>
+                    </div>
+                </div>
+                <!-- Glow Category -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg aspect-[4/5] cursor-pointer"
+                    onclick="location.href='shop.html?cat=glow'">
+                    <img src="assets/Pic3.png"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Glow Category">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-2xl font-bold mb-1">Neon Glow</h3>
+                        <p class="text-sm text-gray-300">Glow in the dark</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Today Hero Section -->
+    <section class="py-12 bg-[#f3f4f6]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row shadow-blue-500/10 border border-gray-100">
+                <div class="lg:w-1/2 relative h-[400px] lg:h-[600px] overflow-hidden group">
+                    <img src="assets/Pic4.png" id="trending-hero-img"
+                        class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                        alt="Trending Keychain">
+                    <div
+                        class="absolute top-6 left-6 bg-secondary text-white px-4 py-2 rounded-full font-bold shadow-lg animate-pulse uppercase text-sm tracking-widest">
+                        Trending Today</div>
+                </div>
+                <div class="lg:w-1/2 p-8 lg:p-16 flex flex-col justify-center">
+                    <div class="flex items-center gap-2 text-primary mb-4 font-bold text-sm tracking-widest uppercase">
+                        <i class="fa-solid fa-star"></i> Top Seller of the Week
+                    </div>
+                    <h2 class="text-4xl lg:text-5xl font-extrabold text-[#111827] mb-6 leading-tight" id="trending-hero-name">
+                        Premium <span class="text-primary italic">Number Plate</span> Keychains
+                    </h2>
+                    <div class="text-gray-600 text-lg mb-8 leading-relaxed space-y-4" id="trending-hero-desc">
+                        <p>
+                            Carry a piece of your ride wherever you go. Our custom number plate keychains are designed
+                            to replicate real vehicle number plates in a sleek and compact form. Crafted with
+                            high-quality materials and precise printing, each keychain adds a unique and personal touch
+                            to your keys, bags, or accessories.
+                        </p>
+                        <p>
+                            Perfect for bike and car lovers, these keychains make a stylish statement while keeping your
+                            vehicle number close to you. Durable, lightweight, and fully customizable with your own
+                            registration number.
+                        </p>
+                        <div class="bg-blue-50/50 p-6 rounded-2xl border border-blue-100/50 mt-6">
+                            <p class="font-bold text-dark mb-3">Why you'll love it:</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i>
+                                    Realistic mini number plate design</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i>
+                                    Customizable with your vehicle number</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i>
+                                    Durable and long-lasting material</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i>
+                                    Perfect for cars, bikes, and gifts</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i>
+                                    Lightweight and stylish everyday accessory</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 mb-10 pb-10 border-b border-gray-100">
+                        <div class="text-center">
+                            <span class="block text-3xl font-bold text-dark" id="trending-hero-price">₹399</span>
+                            <span class="text-xs text-gray-400 uppercase font-bold tracking-tighter">Market Price</span>
+                        </div>
+                        <div class="h-10 w-[1px] bg-gray-200"></div>
+                        <div class="text-center">
+                            <span class="block text-3xl font-bold text-green-500">4.9/5</span>
+                            <span class="text-xs text-gray-400 uppercase font-bold tracking-tighter">Customer
+                                Rating</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button id="trending-hero-btn" onclick="addToCart('4', 'Premium Number Plate Keychain', 399, 'assets/Pic4.png')"
+                            class="bg-[#f08804] hover:bg-[#e47911] text-white font-bold py-4 px-12 rounded-full shadow-lg transition-all transform hover:-translate-y-1 hover:shadow-xl w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Products Grid -->
+    <section class="py-20 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-dark mb-2">Shop All Collections</h2>
+                    <p class="text-gray-500 text-sm">Discover our handpicked unique designs</p>
+                </div>
+                <div class="flex items-center gap-4 bg-white p-2 rounded-xl shadow-sm border border-gray-100">
+                    <span class="text-xs font-bold text-gray-400 uppercase pl-2">Filter by Price:</span>
+                    <select class="bg-transparent text-sm font-semibold focus:outline-none cursor-pointer pr-4"
+                        id="price-filter">
+                        <option value="all">All Prices</option>
+                        <option value="0-200">Under ₹200</option>
+                        <option value="200-400">₹200 - ₹400</option>
+                        <option value="400+">Above ₹400</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="featured-products">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4 uppercase tracking-wider">What Our Customers
+                    Say</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div
+                    class="bg-light p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 relative group">
+                    <div
+                        class="absolute -top-4 left-8 bg-primary text-white w-10 h-10 flex items-center justify-center rounded-full shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-quote-left text-lg"></i>
+                    </div>
+                    <div class="flex text-[#f08804] mb-4 mt-2">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6 leading-relaxed">
+                        "The quality of the number plate keychain is exceptional! It looks exactly like my real bike
+                        plate.
+                        The attention to detail is amazing. Highly recommend KeyNova!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <h4 class="font-bold text-dark">Kshitij Mulay</h4>
+                            <p class="text-xs text-gray-400 uppercase font-bold tracking-widest">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div
+                    class="bg-light p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 relative group">
+                    <div
+                        class="absolute -top-4 left-8 bg-secondary text-white w-10 h-10 flex items-center justify-center rounded-full shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-quote-left text-lg"></i>
+                    </div>
+                    <div class="flex text-[#f08804] mb-4 mt-2">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6 leading-relaxed">
+                        "Ordered a custom photo keychain for my anniversary. The engraving is so precise and the
+                        crystal is crystal clear. My girlfriend loved it! Fast shipping too."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <h4 class="font-bold text-dark">Tanmay Pawar</h4>
+                            <p class="text-xs text-gray-400 uppercase font-bold tracking-widest">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div
+                    class="bg-light p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 relative group">
+                    <div
+                        class="absolute -top-4 left-8 bg-dark text-white w-10 h-10 flex items-center justify-center rounded-full shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-quote-left text-lg"></i>
+                    </div>
+                    <div class="flex text-[#f08804] mb-4 mt-2">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6 leading-relaxed">
+                        "KeyNova has the best collection of anime keychains. I've bought 5 so far and they all are
+                        vibrant and durable. Can't wait for your new collections!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <h4 class="font-bold text-dark">Prem Jadhav</h4>
+                            <p class="text-xs text-gray-400 uppercase font-bold tracking-widest">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-4">
+                    <span class="font-bold text-2xl text-white">Key<span class="text-primary">Nova</span></span>
+                </a>
+                <p class="text-gray-400 text-sm">Unlock your style with our premium, personalized keychains. Designed
+                    for uniqueness.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="index.html" class="hover:text-primary transition">Home</a></li>
+                    <li><a href="shop.html" class="hover:text-primary transition">Shop</a></li>
+                    <li><a href="custom-builder.html" class="hover:text-primary transition">Custom Builder</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-lg mb-4">Connect with us</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="https://www.instagram.com/key_nova111?igsh=MTlienZzcWJsaGFubQ=="
+                            class="hover:text-primary transition">Instagram</a></li>
+                    <li><a href="" class="hover:text-primary transition">Facebook</a></li>
+
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2026 KeyNova. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="scripts/app.js"></script>
+</body>
+
+</html>

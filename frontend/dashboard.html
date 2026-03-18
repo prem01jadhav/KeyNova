@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - KeyNova</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#3B82F6', secondary: '#8B5CF6', dark: '#1e293b', light: '#f8fafc' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/index.css">
+    <!-- Leaflet Maps (Free) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body class="bg-light text-dark font-sans flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-[#131921] text-white fixed w-full z-50 transition-all duration-300 border-none h-[60px] flex items-center pr-4 pl-2"
+        id="navbar">
+        <div class="flex items-center w-full justify-between h-full">
+
+            <!-- Logo -->
+            <a href="index.html"
+                class="flex items-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] transition-none border border-transparent">
+                <img class="h-12 w-auto object-contain" src="assets/logo.png" alt="KeyNova Logo">
+
+            </a>
+
+            <!-- Right side group -->
+            <div class="flex items-center space-x-1 h-full" id="nav-auth-container">
+
+                <!-- Sign In -->
+                <a href="login.html"
+                    class="flex flex-col justify-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] leading-tight border border-transparent"
+                    id="nav-auth-btn">
+                    <span class="text-xs text-gray-300 font-normal" id="nav-greeting">Hello, sign in</span>
+                    <span class="text-sm font-bold">Account & Lists <i
+                            class="fa-solid fa-caret-down text-gray-400 text-[10px] ml-0.5"></i></span>
+                </a>
+
+                <!-- Returns & Orders -->
+                <a href="dashboard.html"
+                    class="flex flex-col justify-center hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] leading-tight border border-transparent">
+                    <span class="text-xs text-gray-300 font-normal">Returns</span>
+                    <span class="text-sm font-bold">& Orders</span>
+                </a>
+
+                <!-- Cart -->
+                <a href="cart.html"
+                    class="flex items-end hover:outline outline-1 outline-white p-2 rounded-sm h-[50px] relative border border-transparent">
+                    <div class="relative flex items-end">
+                        <i class="fa-solid fa-cart-shopping text-3xl"></i>
+                        <span id="cart-count"
+                            class="absolute -top-1 left-3.5 text-[#f08804] text-md font-bold text-center w-6">0</span>
+                    </div>
+                    <span class="text-sm font-bold mb-1 ml-1 hidden sm:block">Cart</span>
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 flex-grow w-full flex flex-col gap-8">
+            <header class="flex flex-col lg:flex-row justify-between items-center gap-6 mb-6">
+                <div class="flex flex-col text-center lg:text-left">
+                  <h1 class="text-4xl lg:text-5xl font-black text-gray-900 tracking-tight leading-tight">My <span class="text-primary italic">Account</span></h1>
+                  <p class="text-[10px] text-gray-400 font-bold uppercase tracking-[0.2em] mt-2">Manage your orders and profile</p>
+                </div>
+                
+                <div class="flex items-center gap-4 bg-white p-2.5 px-5 rounded-full shadow-xl border border-gray-100 w-full lg:w-auto overflow-x-auto no-scrollbar">
+                    <!-- User Profile Compact -->
+                    <div class="flex items-center gap-3 pr-6 border-r border-gray-100 flex-shrink-0">
+                        <div class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center text-xs font-black shadow-lg" id="user-avatar-initials">PJ</div>
+                        <div class="flex flex-col">
+                            <span class="text-[11px] font-black text-gray-900 leading-none truncate max-w-[120px]" id="user-display-name">Prem Jadhav</span>
+                            <span class="text-[9px] text-gray-400 font-bold mt-0.5 truncate max-w-[120px]" id="user-display-email">jadhavprem02124@gmail.com</span>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Navigation Tabs -->
+                    <div class="flex items-center gap-1 flex-shrink-0" id="dashboard-tabs">
+                        <button onclick="switchTab('orders')" id="tab-orders" class="px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-widest transition-all hover:bg-gray-50 bg-primary text-white shadow-lg shadow-blue-500/20">
+                            Orders
+                        </button>
+                        <button onclick="switchTab('wishlist')" id="tab-wishlist" class="px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-widest transition-all hover:bg-gray-50 text-gray-500 hover:text-primary">
+                            Wishlist
+                        </button>
+                        <button onclick="switchTab('profile')" id="tab-profile" class="px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-widest transition-all hover:bg-gray-50 text-gray-500 hover:text-primary">
+                            Profile
+                        </button>
+                        <div class="h-4 w-[1px] bg-gray-200 mx-2"></div>
+                        <button onclick="logout()" class="px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-widest text-red-500 hover:bg-red-50 transition-all">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <!-- Order History Section -->
+            <div id="section-orders" class="bg-white rounded-2xl shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-dark mb-6">Recent Orders</h2>
+
+                <!-- Track Your Order Sub-Section -->
+                <div
+                    class="mb-10 bg-dark rounded-2xl p-6 text-white border border-gray-800 shadow-lg relative overflow-hidden">
+                    <div
+                        class="absolute -top-10 -right-10 w-32 h-32 bg-primary rounded-full opacity-10 filter blur-2xl">
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-lg font-bold mb-2">Track Your Order</h3>
+                        <p class="text-xs text-gray-400 mb-4">Enter an Order ID to check its current status instantly.
+                        </p>
+                        <div class="flex gap-3">
+                            <input type="text" id="track-order-id" placeholder="Order ID..."
+                                class="flex-grow bg-[#1e293b] border border-gray-700 text-white px-4 py-2 rounded-lg text-sm focus:outline-none focus:border-primary">
+                            <button onclick="trackOrder()" id="track-btn"
+                                class="bg-primary hover:bg-blue-600 text-white text-xs font-bold px-6 py-2 rounded-lg transition-all active:scale-95 shadow-lg shadow-blue-500/20">
+                                <i class="fa-solid fa-magnifying-glass mr-1"></i> Track
+                            </button>
+                        </div>
+
+                        <!-- Result Display area (Shared with JS) -->
+                        <div class="mt-4 hidden border-t border-gray-700 pt-4" id="tracking-result">
+                            <!-- Loading State -->
+                            <div class="flex items-center justify-center py-4 text-gray-400" id="tracking-loading">
+                                <i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Loading tracking data...
+                            </div>
+                            <!-- Map Container (Expanded Rectangular) -->
+                            <div id="order-map-container" class="hidden mb-8 w-full">
+                                <div id="order-map" class="h-80 w-full rounded-[2rem] border border-white/10 shadow-2xl relative z-10 overflow-hidden"></div>
+                                <div class="mt-4 flex items-center justify-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+                                    <p class="text-[9px] text-gray-500 text-center italic tracking-widest uppercase font-black opacity-50">Live Transit Visualization</p>
+                                </div>
+                            </div>
+                            <!-- Status result will be injected here -->
+                            <div id="tracking-content"></div>
+                        </div>
+                        <div class="mt-4" id="tracking-placeholder">
+                            <p class="text-[10px] text-gray-500 italic"><i
+                                    class="fa-solid fa-info-circle mr-1 text-primary"></i> Helpful for tracking orders
+                                without full dashboard access.</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="orders-list" class="space-y-6">
+                    <!-- Loading State / Empty state -->
+                    <p id="no-orders" class="text-gray-400 text-center py-10 hidden">You haven't placed any orders yet.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Wishlist Section -->
+            <div id="section-wishlist" class="bg-white rounded-2xl shadow-sm p-8 hidden">
+                <h2 class="text-2xl font-bold text-dark mb-6">My Wishlist</h2>
+                <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Wishlist items will be loaded here -->
+                </div>
+                <p id="no-wishlist" class="text-gray-400 text-center py-10 hidden">Your wishlist is empty.</p>
+            </div>
+
+            <!-- Profile Settings Section -->
+            <div id="section-profile" class="bg-white rounded-2xl shadow-sm p-8 hidden">
+                <h2 class="text-2xl font-bold text-dark mb-6">Profile Settings</h2>
+                <form id="profile-form" class="max-w-md space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="profile-name" required
+                            class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="profile-email" required
+                            class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">New Password (leave blank to keep
+                            current)</label>
+                        <input type="password" id="profile-password"
+                            class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary outline-none">
+                    </div>
+                    <button type="submit"
+                        class="bg-dark text-white px-6 py-2 rounded-lg font-bold hover:bg-gray-800 transition shadow-lg">
+                        Update Profile
+                    </button>
+                    <p id="profile-msg" class="text-sm hidden"></p>
+                </form>
+            </div>
+
+
+            <!-- Browse Collection Section -->
+            <div id="section-explore" class="bg-white rounded-2xl shadow-sm p-8 mt-12">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-dark">Explore Our Collection</h2>
+                    <select id="dashboard-price-filter"
+                        class="bg-light border-none rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-primary outline-none">
+                        <option value="all">All Prices</option>
+                        <option value="0-200">Under ₹200</option>
+                        <option value="200-400">₹200 - ₹400</option>
+                        <option value="400+">Over ₹400</option>
+                    </select>
+                </div>
+                <div id="dashboard-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Products will be loaded here -->
+                    <div class="col-span-full text-center py-10">
+                        <i class="fa-solid fa-circle-notch fa-spin text-primary text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-8 pb-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            &copy; 2026 KeyNova. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="scripts/app.js"></script>
+    <script>
+        // Tab Switching Logic
+            window.switchTab = function (tabName) {
+                const tabs = ['orders', 'wishlist', 'profile'];
+                tabs.forEach(t => {
+                    document.getElementById(`section-${t}`).classList.add('hidden');
+                    const btn = document.getElementById(`tab-${t}`);
+                    btn.classList.remove('bg-primary', 'text-white', 'shadow-lg', 'shadow-blue-500/20');
+                    btn.classList.add('text-gray-500');
+                });
+
+                document.getElementById(`section-${tabName}`).classList.remove('hidden');
+                const activeBtn = document.getElementById(`tab-${tabName}`);
+                activeBtn.classList.add('bg-primary', 'text-white', 'shadow-lg', 'shadow-blue-500/20');
+                activeBtn.classList.remove('text-gray-500');
+
+                if (tabName === 'wishlist') loadWishlist();
+            };
+
+        async function loadWishlist() {
+            const user = getUserInfo();
+            const grid = document.getElementById('wishlist-grid');
+            const noWishlist = document.getElementById('no-wishlist');
+            grid.innerHTML = '<div class="col-span-full text-center py-10"><i class="fa-solid fa-circle-notch fa-spin text-primary text-3xl"></i></div>';
+
+            try {
+                const res = await fetch('http://localhost:3000/api/auth/wishlist', {
+                    headers: { 'Authorization': `Bearer ${user.token}` }
+                });
+                const wishlist = await res.json();
+
+                if (wishlist.length === 0) {
+                    grid.innerHTML = '';
+                    noWishlist.classList.remove('hidden');
+                } else {
+                    noWishlist.classList.add('hidden');
+                    grid.innerHTML = wishlist.map(p => `
+                        <div class="bg-light/30 rounded-xl p-4 border border-gray-50 hover:border-primary/20 transition-all group relative">
+                            <button onclick="removeFromWishlist('${p._id}')" class="absolute top-2 right-2 z-10 bg-white/80 hover:bg-white text-red-500 w-8 h-8 rounded-full shadow-sm flex items-center justify-center transition">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                            <div class="relative h-48 mb-4 overflow-hidden rounded-lg">
+                                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-1">${p.name}</h4>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-primary">₹${p.price}</span>
+                                <button onclick="addToCart('${p._id}', '${p.name}', ${p.price}, '${p.image}')" class="text-xs bg-primary text-white px-3 py-1.5 rounded-lg hover:bg-blue-600 transition shadow-sm">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (err) {
+                console.error(err);
+                grid.innerHTML = '<p class="text-red-500 text-center col-span-full">Failed to load wishlist.</p>';
+            }
+        }
+
+        window.removeFromWishlist = async function (productId) {
+            const user = getUserInfo();
+            try {
+                const res = await fetch(`http://localhost:3000/api/auth/wishlist/${productId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${user.token}` }
+                });
+                if (res.ok) loadWishlist();
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        // Profile Form Logic
+        const profileForm = document.getElementById('profile-form');
+        const profileMsg = document.getElementById('profile-msg');
+
+        profileForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = getUserInfo();
+            const name = document.getElementById('profile-name').value;
+            const email = document.getElementById('profile-email').value;
+            const password = document.getElementById('profile-password').value;
+
+            profileMsg.textContent = 'Updating...';
+            profileMsg.classList.remove('hidden', 'text-red-500', 'text-green-500');
+            profileMsg.classList.add('text-gray-500');
+
+            try {
+                const res = await fetch('http://localhost:3000/api/auth/profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${user.token}`
+                    },
+                    body: JSON.stringify({ name, email, ...(password && { password }) })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    // Update LocalStorage
+                    const updatedUser = { ...user, name: data.name, email: data.email, token: data.token };
+                    localStorage.setItem('userInfo', JSON.stringify(updatedUser));
+
+                    profileMsg.textContent = 'Profile updated successfully!';
+                    profileMsg.classList.replace('text-gray-500', 'text-green-500');
+
+                    // Update Header UI
+                    document.getElementById('user-display-name').textContent = data.name;
+                    document.getElementById('user-display-email').textContent = data.email;
+                    const initials = data.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                    document.getElementById('user-avatar-initials').textContent = initials;
+                } else {
+                    profileMsg.textContent = data.message || 'Update failed.';
+                    profileMsg.classList.replace('text-gray-500', 'text-red-500');
+                }
+            } catch (err) {
+                profileMsg.textContent = 'Network error.';
+                profileMsg.classList.replace('text-gray-500', 'text-red-500');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            requireAuth();
+            const user = getUserInfo();
+            if (user) {
+                document.getElementById('user-display-name').textContent = user.name;
+                document.getElementById('user-display-email').textContent = user.email;
+                document.getElementById('profile-name').value = user.name;
+                document.getElementById('profile-email').value = user.email;
+                const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                document.getElementById('user-avatar-initials').textContent = initials;
+
+                try {
+                    // Fetch Orders
+                    const resOrders = await fetch('http://localhost:3000/api/orders/myorders', {
+                        headers: { 'Authorization': `Bearer ${user.token}` }
+                    });
+                    const orders = await resOrders.json();
+                    console.log('User Orders:', orders); // Debug log
+                    const ordersContainer = document.getElementById('orders-list');
+                    if (orders.length === 0) {
+                        document.getElementById('no-orders').classList.remove('hidden');
+                    } else {
+                        ordersContainer.innerHTML = orders.map(o => `
+                            <div class="bg-white border border-gray-100 rounded-[2rem] p-6 hover:shadow-xl hover:border-primary/20 transition-all duration-500 group">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                                    
+                                    <!-- Col 1: Order Meta -->
+                                    <div class="lg:col-span-2 border-b lg:border-b-0 lg:border-r border-gray-50 pb-4 lg:pb-0 lg:pr-6">
+                                        <p class="text-[10px] uppercase tracking-widest text-gray-400 font-black mb-1">Order Ref</p>
+                                        <h3 class="font-black text-gray-900 text-sm">#${o._id.slice(-6).toUpperCase()}</h3>
+                                        <p class="text-[10px] text-gray-500 mt-1 font-bold">${new Date(o.createdAt).toLocaleDateString()}</p>
+                                        <div class="flex flex-wrap gap-1.5 mt-3">
+                                            <span class="px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-wider ${o.isPaid ? 'bg-green-50 text-green-600 border border-green-100' : 'bg-red-50 text-red-600 border border-red-100'}">
+                                                ${o.isPaid ? 'Paid' : 'Unpaid'}
+                                            </span>
+                                            <span class="px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-wider bg-slate-50 text-slate-500 border border-slate-100">
+                                                ${o.paymentMethod || 'Online'}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Col 2: Items Summary -->
+                                    <div class="lg:col-span-4 flex flex-col gap-3">
+                                        <p class="text-[10px] uppercase tracking-widest text-gray-400 font-black mb-1">Items Summary</p>
+                                        <div class="flex flex-wrap gap-2">
+                                            ${o.orderItems.map(item => `
+                                                <div class="relative group/item">
+                                                    <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-gray-100 shadow-sm group-hover/item:scale-110 transition-transform">
+                                                    <span class="absolute -top-2 -right-2 bg-dark text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold border-2 border-white">${item.qty}</span>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                        <p class="text-[10px] text-gray-500 font-bold italic line-clamp-1">
+                                            ${o.orderItems.map(item => item.name).join(', ')}
+                                        </p>
+                                    </div>
+
+                                    <!-- Col 3: Shipping -->
+                                    <div class="lg:col-span-3">
+                                        <p class="text-[10px] uppercase tracking-widest text-gray-400 font-black mb-1">Shipping Details</p>
+                                        <div class="text-[10px] text-gray-600 font-medium leading-relaxed">
+                                            <p class="font-black text-slate-800 line-clamp-1">${o.shippingDetails?.address || 'N/A'}</p>
+                                            <p class="text-slate-500">${o.shippingDetails?.city || ''}</p>
+                                            <p class="text-primary font-black mt-1"><i class="fa-solid fa-phone-volume mr-1"></i>${o.shippingDetails?.phone || 'N/A'}</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Col 4: Total & Actions -->
+                                    <div class="lg:col-span-3 flex flex-row lg:flex-col justify-between items-center lg:items-end gap-4 border-t lg:border-t-0 lg:border-l border-gray-50 pt-4 lg:pt-0 lg:pl-6">
+                                        <div>
+                                            <p class="text-[10px] uppercase tracking-widest text-gray-400 font-black mb-1 text-right">Final Amount</p>
+                                            <p class="font-black text-2xl text-primary leading-none">₹${o.totalPrice}</p>
+                                        </div>
+                                        
+                                        <div class="flex items-center gap-2">
+                                            ${o.isDelivered && !o.isReturnRequested ? `
+                                                <button onclick="openReturnModal('${o._id}')" class="text-[9px] font-black uppercase tracking-widest text-red-500 hover:bg-red-500 hover:text-white px-3 py-2 rounded-xl transition-all border border-red-100 flex items-center gap-2">
+                                                    <i class="fa-solid fa-rotate-left"></i> Return
+                                                </button>
+                                            ` : ''}
+                                            ${o.isReturnRequested ? `
+                                                <span class="text-[9px] font-black uppercase tracking-widest bg-orange-500 text-white px-3 py-2 rounded-xl shadow-lg shadow-orange-500/20">
+                                                    Return ${o.returnStatus}
+                                                </span>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+
+                    // Fetch and Render Products for Dashboard
+                    const productsContainer = document.getElementById('dashboard-products');
+                    const priceFilter = document.getElementById('dashboard-price-filter');
+
+                    const resProducts = await fetch('http://localhost:3000/api/products');
+                    const allProducts = await resProducts.json();
+
+                    // Load User Info (including wishlist) to check heart status
+                    const resProfile = await fetch('http://localhost:3000/api/auth/profile', {
+                        headers: { 'Authorization': `Bearer ${user.token}` }
+                    });
+                    const profileData = await resProfile.json();
+                    const userWishlistIds = profileData.wishlist || [];
+
+                    window.toggleWishlist = async function (productId, btn) {
+                        const icon = btn.querySelector('i');
+                        const isAdded = icon.classList.contains('fa-solid');
+
+                        try {
+                            const method = isAdded ? 'DELETE' : 'POST';
+                            const res = await fetch(`http://localhost:3000/api/auth/wishlist/${productId}`, {
+                                method: method,
+                                headers: { 'Authorization': `Bearer ${user.token}` }
+                            });
+
+                            if (res.ok) {
+                                if (isAdded) {
+                                    icon.classList.replace('fa-solid', 'fa-regular');
+                                    icon.classList.remove('text-red-500');
+                                } else {
+                                    icon.classList.replace('fa-regular', 'fa-solid');
+                                    icon.classList.add('text-red-500');
+                                }
+                            }
+                        } catch (err) {
+                            console.error(err);
+                        }
+                    };
+
+                    function renderDashboardProducts(products) {
+                        if (products.length === 0) {
+                            productsContainer.innerHTML = '<p class="col-span-full text-center text-gray-400 py-10">No products found.</p>';
+                            return;
+                        }
+                        productsContainer.innerHTML = products.map(p => {
+                            const inWishlist = userWishlistIds.includes(p._id);
+                            return `
+                                <div class="bg-light/30 rounded-xl p-4 border border-gray-50 hover:border-primary/20 transition-all group relative">
+                                    <button onclick="toggleWishlist('${p._id}', this)" class="absolute top-6 right-6 z-10 bg-white/80 hover:bg-white w-8 h-8 rounded-full shadow-sm flex items-center justify-center transition">
+                                        <i class="${inWishlist ? 'fa-solid text-red-500' : 'fa-regular'} fa-heart"></i>
+                                    </button>
+                                    <div class="relative h-48 mb-4 overflow-hidden rounded-lg">
+                                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-1">${p.name}</h4>
+                                    <p class="text-xs text-gray-500 mb-3 line-clamp-2">${p.description || 'Premium keychains for every style.'}</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-bold text-primary">₹${p.price}</span>
+                                        <button onclick="addToCart('${p._id}', '${p.name}', ${p.price}, '${p.image}')" class="text-xs bg-primary text-white px-3 py-1.5 rounded-lg hover:bg-blue-600 transition shadow-sm">
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                    }
+
+
+                    renderDashboardProducts(allProducts);
+
+                    priceFilter.addEventListener('change', (e) => {
+                        const range = e.target.value;
+                        let filtered = allProducts;
+                        if (range === '0-200') filtered = allProducts.filter(p => p.price <= 200);
+                        else if (range === '200-400') filtered = allProducts.filter(p => p.price > 200 && p.price <= 400);
+                        else if (range === '400+') filtered = allProducts.filter(p => p.price > 400);
+                        renderDashboardProducts(filtered);
+                    });
+
+                } catch (err) {
+                    console.error('Data loading error:', err);
+                }
+            }
+        });
+
+        // Return System Logic
+        window.openReturnModal = function (orderId) {
+            window.activeOrderForReturn = orderId;
+            document.getElementById('return-modal').classList.remove('hidden');
+            document.getElementById('return-modal').classList.add('flex');
+        };
+
+        window.closeReturnModal = function () {
+            document.getElementById('return-modal').classList.add('hidden');
+            document.getElementById('return-modal').classList.remove('flex');
+        };
+
+        window.submitReturn = async function () {
+            const reason = document.getElementById('return-reason').value;
+            if (!reason) return alert('Please provide a reason');
+
+            const user = getUserInfo();
+            try {
+                const res = await fetch(`http://localhost:3000/api/orders/${window.activeOrderForReturn}/return`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${user.token}`
+                    },
+                    body: JSON.stringify({ reason })
+                });
+                if (res.ok) {
+                    alert('Return request submitted!');
+                    window.location.reload();
+                } else {
+                    const data = await res.json();
+                    alert(data.message || 'Submission failed');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Network error');
+            }
+        };
+    </script>
+
+    <!-- Return Request Modal -->
+    <div id="return-modal"
+        class="fixed inset-0 bg-dark/60 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2.5rem] p-8 max-w-md w-full shadow-2xl animate-float">
+            <h3 class="text-2xl font-black mb-2">Request Return</h3>
+            <p class="text-sm text-gray-500 mb-6 font-medium">Please tell us why you want to return this product.</p>
+
+            <textarea id="return-reason"
+                class="w-full bg-gray-50 border-none rounded-2xl p-4 text-sm focus:ring-2 focus:ring-primary outline-none transition-shadow mb-8 min-h-[120px] font-medium"
+                placeholder="Ex: Product arrived damaged, missing parts, or doesn't match description..."></textarea>
+
+            <div class="flex gap-4">
+                <button onclick="closeReturnModal()"
+                    class="flex-1 py-4 text-gray-400 font-bold hover:text-gray-600 transition tracking-widest text-xs uppercase">Cancel</button>
+                <button onclick="submitReturn()"
+                    class="flex-1 bg-dark text-white py-4 rounded-xl font-black shadow-lg hover:bg-gray-800 transition transform hover:-translate-y-1 active:scale-95 text-xs tracking-widest uppercase">Submit
+                    Request</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
